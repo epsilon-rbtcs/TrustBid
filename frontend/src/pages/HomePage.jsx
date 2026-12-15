@@ -18,32 +18,30 @@ export default function HomePage() {
 
   return (
     <div>
-      <div className="panel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+      <div className="page-heading">
         <div>
-          <h1 style={{ margin: "0 0 6px" }}>TrustBid — Decentralized Trustless Auctions</h1>
-          <p style={{ margin: 0, color: "#94a3b8" }}>
-            Commit-Reveal bidding, smart contract ETH escrow, IPFS/Pinata documents, ERC-721 AssetNFTs, and Jury DAO disputes.
-          </p>
+          <h1>Explore Auctions</h1>
+          <p>Browse sealed-bid auctions by phase.</p>
         </div>
         <Link to="/create" className="btn-primary" style={{ textDecoration: "none" }}>
           + Create Auction
         </Link>
       </div>
 
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+      <div className="filters" role="group" aria-label="Auction phase">
         {["ALL", "COMMIT", "REVEAL", "SETTLED", "DISPUTED"].map((tab) => (
           <button
             key={tab}
             className="btn-secondary"
-            style={filter === tab ? { borderColor: "#38bdf8", color: "#38bdf8" } : {}}
+            aria-pressed={filter === tab}
             onClick={() => setFilter(tab)}
           >
-            {tab}
+            {tab.toLowerCase()}
           </button>
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 16 }}>
+      <div className="auctions">
         {filtered.map((a) => (
           <AuctionCard key={a.id} auction={a} />
         ))}

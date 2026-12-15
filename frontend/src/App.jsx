@@ -1,122 +1,86 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import HomePage from "./pages/HomePage";
+import CreateAuctionPage from "./pages/CreateAuctionPage";
+import AuctionDetailPage from "./pages/AuctionDetailPage";
+import MyBidsPage from "./pages/MyBidsPage";
+import DisputesPage from "./pages/DisputesPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <BrowserRouter>
+      <title>TrustBid | Auction Marketplace</title>
+      <style>{shellStyles}</style>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/create" element={<CreateAuctionPage />} />
+          <Route path="/auction/:id" element={<AuctionDetailPage />} />
+          <Route path="/my-bids" element={<MyBidsPage />} />
+          <Route path="/disputes" element={<DisputesPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
+  );
 }
 
-export default App
+const shellStyles = `
+  :root {
+    color-scheme: dark;
+    --bg: #080f1d;
+    --text: #e2e8f0;
+    --text-h: #f8fafc;
+    --border: #24324d;
+    --accent: #38bdf8;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #root { width: 100%; border: 0; text-align: left; }
+  #root * { box-sizing: border-box; }
+  .container { width: min(1248px, 100%); padding-inline: clamp(16px, 4vw, 40px); margin: auto; }
+  main.container { margin-block: clamp(32px, 5vw, 64px); overflow-wrap: anywhere; }
+  h1, h2, h3 { line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+  h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 10px; }
+  h2 { font-size: 22px; }
+  p { color: #aab9ce; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+  .panel { border: 1px solid var(--border); background: #101b30; padding: 20px; border-radius: 14px; }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font: 600 14px/1.4 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #061526; border: 0; }
+  .btn-primary:hover:not(:disabled) { background: #7dd3fc; }
+  .btn-primary:disabled { cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: #b3c2d8; border: 1px solid var(--border); }
+  .btn-secondary:hover, .btn-secondary[aria-pressed="true"] {
+    color: var(--accent);
+    background: #102c43;
+    border-color: var(--accent);
+  }
+  .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 20px; }
+  .filters button { padding: 8px 14px; border-radius: 24px; text-transform: capitalize; }
+  .auctions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr)); gap: 16px; }
+  .auctions h3 { font-size: 19px; }
+  .auctions .btn-primary { background: #1a3450; color: #7dd3fc; }
+  .auctions .btn-primary:hover { color: #061526; }
+  .auction-detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; }
+  .auction-detail .panel + .panel { margin-top: 18px; }
+  @media (max-width: 720px) {
+    .filters { gap: 5px; margin-block: 24px 16px; }
+    .filters button { flex: auto; font-size: 12px; padding: 10px 6px; }
+    .auction-detail { grid-template-columns: minmax(0, 1fr); }
+  }
+`;

@@ -24,7 +24,7 @@ export default function AuctionDetailPage() {
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 18 }}>
+    <div className="auction-detail">
       <div>
         <div className="panel">
           <h1 style={{ marginTop: 0 }}>Auction #{id}</h1>
